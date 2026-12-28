@@ -442,12 +442,6 @@
           <div class="row"><span class="k">收款地址</span><span class="v" style="font-size:16px">上线时公布</span></div>
         </div>
 
-        <button class="opt" id="bOptAco">
-          <span class="t">ACO 一键支付<span class="tick" style="visibility:hidden">●</span></span>
-          <span class="d">手里有 ACO 就能直接买：按 24 小时均价自动换成 U 结算，项目方只收 USDT，你不用自己去换；多付的滑点缓冲部分自动退回。</span>
-        </button>
-        <div class="subbox hidden" id="bAcoBox">
-          <div class="row"><span class="k">换算价</span><span class="v" style="font-size:16px">24 小时均价</span></div>
           <div class="row"><span class="k">支付通道</span><span class="v" style="font-size:16px">上线时公布</span></div>
         </div>
 
@@ -788,7 +782,6 @@ const TIERS = {
   super:   { name: "超级矿机",   price: 1999,  img: "assets/miner-super.png" },
   founder: { name: "创始矿机",   price: 9999,  img: "assets/miner-founder.png" }
 };
-const ACO_PRICE = 0.05; // 发行价，仅用于 ACO 支付的测算展示，实际以支付时 24 小时均价为准
 let bCur = null, bQty = 1, bMethod = "stable", bChain = "BSC", bCurrency = "USDT";
 function fmt(n){ return n.toLocaleString("en-US"); }
 
@@ -797,14 +790,8 @@ function refreshSummary(){
   const total = TIERS[bCur].price * bQty;
   $("bSumMiner").textContent = TIERS[bCur].name;
   $("bSumQty").textContent = "× " + bQty;
-  if(bMethod === "stable"){
-    $("bSumAmt").innerHTML = fmt(total) + "<small>" + bCurrency + "</small>";
-    $("bSumNote").textContent = "经 " + bChain + " 链支付 " + bCurrency + "，收款地址将于上线时公布。";
-  } else {
-    const aco = total / ACO_PRICE;
-    $("bSumAmt").innerHTML = "≈" + fmt(Math.round(aco)) + "<small>ACO</small>";
-    $("bSumNote").textContent = "按发行价 0.05 U 测算，实际以支付时 24 小时均价换算为准，多付的滑点缓冲自动退回。";
-  }
+  $("bSumAmt").innerHTML = fmt(total) + "<small>" + bCurrency + "</small>";
+  $("bSumNote").textContent = "经 " + bChain + " 链支付 " + bCurrency + "，收款地址将于上线时公布。";
   if(bbMode === "pay") updBuyBar();
 }
 function openPay(key){
@@ -834,16 +821,12 @@ $("bQPlus").addEventListener("click", () => { if(bQty < 99){ bQty++; $("bQNum").
 
 function setMethod(m){
   bMethod = m;
-  $("bOptStable").classList.toggle("on", m === "stable");
-  $("bOptAco").classList.toggle("on", m === "aco");
-  $("bOptStable").querySelector(".tick").style.visibility = m === "stable" ? "visible" : "hidden";
-  $("bOptAco").querySelector(".tick").style.visibility = m === "aco" ? "visible" : "hidden";
-  $("bStableBox").classList.toggle("hidden", m !== "stable");
-  $("bAcoBox").classList.toggle("hidden", m !== "aco");
+  $("bOptStable").classList.toggle("on", true);
+  $("bOptStable").querySelector(".tick").style.visibility = "visible";
+  $("bStableBox").classList.toggle("hidden", false);
   refreshSummary();
 }
 $("bOptStable").addEventListener("click", () => setMethod("stable"));
-$("bOptAco").addEventListener("click", () => setMethod("aco"));
 document.querySelectorAll("#bChainPills button").forEach(b =>
   b.addEventListener("click", () => {
     bChain = b.dataset.chain;
@@ -909,9 +892,7 @@ function updBuyBar(){
   bar.classList.toggle("show", $("panel-buy").classList.contains("on"));
   if(bbMode === "pay" && bCur){
     $("bbMain").textContent = TIERS[bCur].name + " × " + bQty;
-    $("bbSub").textContent = bMethod === "stable"
-      ? "应付 " + fmt(TIERS[bCur].price * bQty) + " " + bCurrency
-      : "应付 ≈" + fmt(Math.round(TIERS[bCur].price * bQty / ACO_PRICE)) + " ACO";
+    $("bbSub").textContent = "应付 " + fmt(TIERS[bCur].price * bQty) + " " + bCurrency;
     $("buyBarBtn").textContent = "确认购买";
   } else {
     $("bbMain").textContent = "选一档矿机开始";
