@@ -142,6 +142,50 @@
   #bPayView { display:none; }
   .calcIn { width:100%; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; padding:13px 14px; font-size:16px; color:var(--text); outline:none; margin-top:12px; transition:border-color .2s ease,box-shadow .2s ease; }
   .calcIn:focus { border-color:var(--green); box-shadow:var(--focus-ring); }
+  /* 锚价更新行 + 倒计时 */
+  .anchor-line { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--text2); }
+  .anchor-line .cd { font-size:15.5px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  /* 收益三来源 */
+  .src3 { display:flex; gap:10px; margin-top:18px; }
+  .src3 .sc { flex:1; border:1px solid var(--line2); border-radius:12px; padding:15px 8px 13px; text-align:center; background:var(--bg2); }
+  .src3 .sc .t { font-size:14.5px; font-weight:800; letter-spacing:1px; }
+  .src3 .sc .d { font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.65; }
+  .src3 .sc .pct { font-size:20px; font-weight:800; color:var(--green); margin-top:2px; font-variant-numeric:tabular-nums; }
+  /* 三档卡片层级 */
+  .tier { position:relative; }
+  .badge { position:absolute; top:-13px; right:14px; background:var(--green); color:#000; font-size:12.5px; font-weight:800; letter-spacing:1px; padding:5px 12px; border-radius:999px; z-index:2; box-shadow:0 6px 16px rgba(164,210,51,.35); }
+  .tier.hero { border:1px solid var(--green); border-radius:16px; padding:20px 16px 22px; margin-top:56px; background:var(--selbg); box-shadow:0 12px 32px rgba(164,210,51,.13); }
+  .tier.hero .imgbox { border-radius:10px; overflow:hidden; border-bottom:none; }
+  html[data-theme="day"] .tier.hero .imgbox { margin:0; box-shadow:none; }
+  .tier .row.big .v { font-size:33px; }
+  .tier .row.big .k { font-size:18px; color:var(--text); }
+  /* 三档对比条 */
+  .cmp { width:100%; border-collapse:collapse; margin-top:14px; font-size:14.5px; }
+  .cmp th, .cmp td { padding:12px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  .cmp th:first-child, .cmp td:first-child { text-align:left; }
+  .cmp thead th { font-size:13px; color:var(--muted); font-weight:700; letter-spacing:.5px; }
+  .cmp td { font-weight:700; }
+  .cmp td.hl { color:var(--green); }
+  /* 购买页底部常驻确认条 */
+  #panel-buy .pad { padding-bottom:88px; }
+  #buyBar { position:fixed; left:0; right:0; bottom:calc(90px + env(safe-area-inset-bottom)); z-index:45; display:none; padding:0 14px; }
+  #buyBar.show { display:block; }
+  #buyBar .in { max-width:532px; margin:0 auto; display:flex; align-items:center; gap:14px; background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border:1px solid var(--glass-brd); border-radius:14px; box-shadow:var(--glass-shadow); padding:12px 14px; }
+  #buyBar .sum { flex:1; min-width:0; }
+  #buyBar .sum .m { font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #buyBar .sum .a { font-size:12.5px; color:var(--muted); margin-top:2px; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #buyBarBtn { flex:none; width:auto; margin-top:0; padding:13px 24px; }
+  /* 团队新增星标 */
+  .add-count b::before { content:""; display:inline-block; width:12px; height:12px; margin-right:5px; background:var(--green); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; vertical-align:-1px; }
+  /* 合计并列大字 */
+  .totbox { display:flex; align-items:flex-end; gap:30px; padding:16px 0 14px; border-bottom:1px solid var(--line); }
+  .totbox .tl { font-size:13px; color:var(--muted); font-weight:700; letter-spacing:1px; margin-bottom:4px; }
+  .totbox .ty .tv { font-size:42px; font-weight:800; line-height:1.12; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .totbox .td2 .tv { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .totbox .tv small { font-size:12px; color:var(--muted); font-weight:600; margin-left:4px; }
+  /* 底栏购买键静态小星标 */
+  #tabbar .buy-dot { position:absolute; top:16px; right:calc(50% - 25px); width:9px; height:9px; background:var(--green); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; z-index:2; pointer-events:none; }
+
   /* 排行榜 */
   .rtabs { display:flex; gap:34px; margin-top:46px; border-bottom:1px solid var(--line); }
   .rtab { background:none; border:none; color:var(--muted); font-size:17px; font-weight:700; letter-spacing:1px; padding:0 2px 13px; cursor:pointer; margin-bottom:-1px; font-family:inherit; transition:color .2s ease,border-color .2s ease; }
@@ -255,8 +299,10 @@
 
         <div class="total-sec">
           <div class="sec">合计</div>
-          <div class="row total"><span class="k">每天</span><span class="v"><span id="totDay"></span><small>ACO</small></span></div>
-          <div class="row total"><span class="k">每年</span><span class="v yr"><span id="totYear"></span><small>ACO</small></span></div>
+          <div class="totbox">
+            <div class="ty"><div class="tl">每年</div><div class="tv"><span id="totYear"></span><small>ACO</small></div></div>
+            <div class="td2"><div class="tl">每天</div><div class="tv"><span id="totDay"></span><small>ACO</small></div></div>
+          </div>
         </div>
 
         <div class="sec">发放记录</div>
@@ -297,7 +343,15 @@
       <div class="imgbox"><img src="assets/miner-lineup.png" alt="ACO 矿机"></div>
       <div class="pad">
 
-        <div class="sec" style="margin-top:34px">产出测算器</div>
+        <div class="sec" style="margin-top:34px">收益从哪来</div>
+        <div class="src3">
+          <div class="sc"><div class="t">自产</div><div class="d">自己矿机<br>每天产出</div></div>
+          <div class="sc"><div class="t">团队奖励</div><div class="d">伞下产出<br>的上级奖励</div></div>
+          <div class="sc"><div class="t">推荐销售奖励</div><div class="pct">15%</div><div class="d">推荐购机得<br>售价的 15%</div></div>
+        </div>
+        <div class="note">以上为收益来源示意：自产与团队奖励按本页定版年产测算，推荐销售奖励按售价比例计算，均为项目方测算。</div>
+
+        <div class="sec" style="margin-top:44px">产出测算器</div>
         <div class="note" style="margin-top:6px">选一档、填成交日的锚价（24 小时均价），马上算出这台矿机定产多少。定产在成交当天定下、锁死一年；锚价低于发行价 0.05 时系数按 1 算，破发不增产。</div>
         <div class="pills" id="cTiers" style="margin-top:16px">
           <button data-ct="partner" class="on">合伙人</button>
@@ -309,31 +363,47 @@
         <div class="row"><span class="k">定产系数</span><span class="v" id="cCoef">1</span></div>
         <div class="row"><span class="k">定产年产</span><span class="v" id="cYear"></span></div>
         <div class="row"><span class="k">定产日产</span><span class="v" id="cDay"></span></div>
+        <div class="anchor-line"><span>锚价每日北京时间 12:00 更新<span id="anchorNow"></span></span><span class="cd">距下次更新 <span id="anchorCd">--:--:--</span></span></div>
+        <div class="note">币价越高、单台定产越低，锁价在购买日：成交当天的锚价定下后，这台矿机一年的产出就锁死了，不随之后的币价波动。</div>
 
         <div class="tier">
           <div class="imgbox"><img src="assets/miner-partner.png" alt="合伙人矿机"></div>
           <div class="row"><span class="k">合伙人矿机</span><span class="v">199<small>U</small></span></div>
-          <div class="row"><span class="k">年产</span><span class="v">4,000<small>ACO</small></span></div>
+          <div class="row"><span class="k">基础年产</span><span class="v">4,000<small>ACO</small></span></div>
+          <div class="row big"><span class="k">合计年产</span><span class="v">4,000<small>ACO</small></span></div>
           <button class="btn" data-buy="partner">购买</button>
         </div>
 
         <div class="tier">
+          <span class="badge">限时赠送 +9%</span>
           <div class="imgbox"><img src="assets/miner-super.png" alt="超级矿机"></div>
           <div class="row"><span class="k">超级矿机</span><span class="v">1,999<small>U</small></span></div>
-          <div class="row"><span class="k">年产</span><span class="v">≈40,181<small>ACO</small></span></div>
+          <div class="row"><span class="k">基础年产</span><span class="v">≈40,181<small>ACO</small></span></div>
           <div class="row"><span class="k">限时赠送<span class="sub2">赠送 ≈3,616 ACO/年</span></span><span class="v"><span class="green">+9%</span></span></div>
-          <div class="row"><span class="k">合计年产</span><span class="v">≈43,797<small>ACO</small></span></div>
+          <div class="row big"><span class="k">合计年产</span><span class="v">≈43,797<small>ACO</small></span></div>
           <button class="btn" data-buy="super">购买</button>
         </div>
 
-        <div class="tier">
+        <div class="tier hero">
+          <span class="badge">限时赠送 +20%</span>
           <div class="imgbox"><img src="assets/miner-founder.png" alt="创始矿机"></div>
           <div class="row"><span class="k">创始矿机</span><span class="v">9,999<small>U</small></span></div>
-          <div class="row"><span class="k">年产</span><span class="v">≈200,985<small>ACO</small></span></div>
+          <div class="row"><span class="k">基础年产</span><span class="v">≈200,985<small>ACO</small></span></div>
           <div class="row"><span class="k">限时赠送<span class="sub2">赠送 ≈40,197 ACO/年</span></span><span class="v"><span class="green">+20%</span></span></div>
-          <div class="row"><span class="k">合计年产</span><span class="v">≈241,182<small>ACO</small></span></div>
+          <div class="row big"><span class="k">合计年产</span><span class="v">≈241,182<small>ACO</small></span></div>
           <button class="btn" data-buy="founder">购买</button>
         </div>
+
+        <div class="sec" style="font-size:20px;margin-top:48px">三档对比</div>
+        <table class="cmp">
+          <thead><tr><th></th><th>合伙人</th><th>超级</th><th>创始</th></tr></thead>
+          <tbody>
+            <tr><td>价格</td><td>199 U</td><td>1,999 U</td><td>9,999 U</td></tr>
+            <tr><td>合计年产</td><td>4,000</td><td>≈43,797</td><td>≈241,182</td></tr>
+            <tr><td>每 U 年产</td><td>20.1</td><td>21.9</td><td class="hl">24.1</td></tr>
+          </tbody>
+        </table>
+        <div class="note">每 U 年产 = 合计年产 ÷ 价格，单位 ACO / U，年产为项目方测算。</div>
 
         <footer>产出为项目方测算，实际结果不保证。<br>矿机概念演示，非实物实拍。</footer>
       </div>
@@ -374,7 +444,7 @@
 
         <button class="opt" id="bOptAco">
           <span class="t">ACO 一键支付<span class="tick" style="visibility:hidden">●</span></span>
-          <span class="d">用 ACO 支付，按 24 小时均价自动换算成 USDT 结算，多付的滑点缓冲部分自动退回。</span>
+          <span class="d">手里有 ACO 就能直接买：按 24 小时均价自动换成 U 结算，项目方只收 USDT，你不用自己去换；多付的滑点缓冲部分自动退回。</span>
         </button>
         <div class="subbox hidden" id="bAcoBox">
           <div class="row"><span class="k">换算价</span><span class="v" style="font-size:16px">24 小时均价</span></div>
@@ -410,6 +480,7 @@
       <div class="rpanel on" id="rPanelTeam">
         <div class="big">暂未开始</div>
         <div class="bignote">奖励排行榜将于正式上线后开始统计，此前数据不计入排名。</div>
+        <div class="note">开榜规则：自正式上线首日起算，此前持有与产出不计入排名。</div>
         <div style="margin-top:48px">
           <div class="rule"><span class="k">参与资格</span><span class="v">超级、创始（有团队奖励资格者）</span></div>
           <div class="rule"><span class="k">排名依据</span><span class="v">团队奖励（ACO / 年）</span></div>
@@ -428,6 +499,7 @@
       <div class="rpanel" id="rPanelPers">
         <div class="big">暂未开始</div>
         <div class="bignote">奖励排行榜将于正式上线后开始统计，此前数据不计入排名。</div>
+        <div class="note">开榜规则：自正式上线首日起算，此前持有与产出不计入排名。</div>
         <div style="margin-top:48px">
           <div class="rule"><span class="k">参与资格</span><span class="v">全部有矿机的成员</span></div>
           <div class="rule"><span class="k">排名依据</span><span class="v">个人合计产出（自产 ＋ 团队奖励，ACO / 年）</span></div>
@@ -489,7 +561,7 @@
       <div class="rule"><span class="k">创始矿机</span><span class="v">9,999 U · 年产 ≈200,985 ACO</span></div>
       <div class="txt">
         <p>三档价格<b>永久不变</b>，不随币价涨跌改价。上面是按发行价锚价 0.05 时的基础年产。</p>
-        <p><b>定产规则：</b>每台矿机在<b>成交当天</b>定产。看成交当天的 24 小时均价（TWAP，叫「锚价」），系数 = 0.05 ÷ 锚价，最高按 1 算；定产年产 = 基础年产 × 系数。</p>
+        <p><b>定产规则：</b>每台矿机在<b>成交当天</b>定产。看成交当天的 24 小时均价（TWAP，叫「锚价」，每日北京时间 12:00 更新一次），系数 = 0.05 ÷ 锚价，最高按 1 算；定产年产 = 基础年产 × 系数。</p>
         <p>锚价 0.05 → 系数 1 → 合伙人年产 4,000 颗<br>
         锚价 0.10 → 系数 0.5 → 合伙人年产 2,000 颗<br>
         锚价 0.20 → 系数 0.25 → 合伙人年产 1,000 颗<br>
@@ -559,6 +631,13 @@
     </div>
   </section>
 
+  <div id="buyBar">
+    <div class="in">
+      <div class="sum"><div class="m" id="bbMain">选一档矿机开始</div><div class="a" id="bbSub">点任意一档的「购买」进入下单</div></div>
+      <button class="btn" id="buyBarBtn">去选档</button>
+    </div>
+  </div>
+
 </main>
 
 <nav id="tabbar">
@@ -568,7 +647,7 @@
       <span class="lb">我的矿机</span>
     </button>
     <button data-panel="buy">
-      <span class="glyph g-explore"></span>
+      <span class="glyph g-explore"></span><span class="buy-dot"></span>
       <span class="lb">购买</span>
     </button>
     <button data-panel="rank">
@@ -606,6 +685,7 @@ function setPanel(name){
   $("capMiner").classList.toggle("on", !stake);
   $("capStake").classList.toggle("on", stake);
   if(!stake) lastMinerPanel = name;
+  updBuyBar();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#tabbar button").forEach(b =>
@@ -725,6 +805,7 @@ function refreshSummary(){
     $("bSumAmt").innerHTML = "≈" + fmt(Math.round(aco)) + "<small>ACO</small>";
     $("bSumNote").textContent = "按发行价 0.05 U 测算，实际以支付时 24 小时均价换算为准，多付的滑点缓冲自动退回。";
   }
+  if(bbMode === "pay") updBuyBar();
 }
 function openPay(key){
   bCur = key; bQty = 1;
@@ -732,7 +813,9 @@ function openPay(key){
   $("bPayImg").src = TIERS[key].img;
   $("bPayTitle").textContent = "购买" + TIERS[key].name;
   $("bSubmitMsg").style.display = "none";
+  bbMode = "pay";
   refreshSummary();
+  updBuyBar();
   $("bShopView").style.display = "none";
   $("bPayView").style.display = "block";
   window.scrollTo(0, 0);
@@ -742,6 +825,8 @@ document.querySelectorAll("[data-buy]").forEach(b =>
 $("bPayBack").addEventListener("click", () => {
   $("bPayView").style.display = "none";
   $("bShopView").style.display = "block";
+  bbMode = "shop";
+  updBuyBar();
   window.scrollTo(0, 0);
 });
 $("bQMinus").addEventListener("click", () => { if(bQty > 1){ bQty--; $("bQNum").textContent = bQty; refreshSummary(); } });
@@ -798,6 +883,50 @@ document.querySelectorAll("#cTiers button").forEach(b =>
 $("cAnchor").addEventListener("input", runCalc);
 runCalc();
 
+/* 锚价更新倒计时（北京时间每日 12:00 更新，按 UTC+8 计算到下一个 12:00） */
+function anchorTick(){
+  const el = $("anchorCd");
+  if(!el) return;
+  const now = new Date();
+  const bj = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 8 * 3600000);
+  const next = new Date(bj.getTime());
+  next.setHours(12, 0, 0, 0);
+  if(bj >= next) next.setDate(next.getDate() + 1);
+  let s = Math.max(0, Math.floor((next - bj) / 1000));
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+  const mm = String(Math.floor(s % 3600 / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  el.textContent = hh + ":" + mm + ":" + ss;
+}
+anchorTick();
+setInterval(anchorTick, 1000);
+
+/* 购买页底部常驻确认条 */
+let bbMode = "shop";
+function updBuyBar(){
+  const bar = $("buyBar");
+  if(!bar) return;
+  bar.classList.toggle("show", $("panel-buy").classList.contains("on"));
+  if(bbMode === "pay" && bCur){
+    $("bbMain").textContent = TIERS[bCur].name + " × " + bQty;
+    $("bbSub").textContent = bMethod === "stable"
+      ? "应付 " + fmt(TIERS[bCur].price * bQty) + " " + bCurrency
+      : "应付 ≈" + fmt(Math.round(TIERS[bCur].price * bQty / ACO_PRICE)) + " ACO";
+    $("buyBarBtn").textContent = "确认购买";
+  } else {
+    $("bbMain").textContent = "选一档矿机开始";
+    $("bbSub").textContent = "点任意一档的「购买」进入下单";
+    $("buyBarBtn").textContent = "去选档";
+  }
+}
+$("buyBarBtn").addEventListener("click", () => {
+  if(bbMode === "pay"){ $("bSubmitBtn").click(); }
+  else {
+    const t = document.querySelector("#panel-buy .tier");
+    if(t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
 /* ── 排行榜页签 ── */
 function showRankTab(which){
   $("rTabTeam").classList.toggle("on", which === "team");
@@ -807,6 +936,17 @@ function showRankTab(which){
 }
 $("rTabTeam").addEventListener("click", () => showRankTab("team"));
 $("rTabPers").addEventListener("click", () => showRankTab("pers"));
+</script>
+
+<script>
+/* 锚价数据通道：每日北京时间 12:00 由后台更新 anchor.json，页面打开时读取当日锚价 */
+fetch("anchor.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !(d.price > 0)) return;
+  var inp = document.getElementById("cAnchor");
+  if (inp) { inp.value = d.price; if (typeof runCalc === "function") runCalc(); }
+  var an = document.getElementById("anchorNow");
+  if (an && d.date) an.textContent = " · 当前锚价 " + d.price + " U（" + d.date + "）";
+}).catch(function(){});
 </script>
 </body>
 </html>
