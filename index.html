@@ -429,7 +429,8 @@
         </button>
         <div class="subbox" id="bStableBox">
           <div class="pills" id="bChainPills">
-            <button data-chain="BSC" class="on">BSC<span class="rec">主推</span></button>
+            <button data-chain="ACO" class="on">ACO 公链<span class="rec">主推</span></button>
+            <button data-chain="BSC">BSC<span class="rec">主推</span></button>
             <button data-chain="Solana">Solana<span class="rec">主推</span></button>
             <button data-chain="TRON">TRON</button>
             <button data-chain="Ethereum">Ethereum</button>
@@ -782,7 +783,7 @@ const TIERS = {
   super:   { name: "超级矿机",   price: 1999,  img: "assets/miner-super.png" },
   founder: { name: "创始矿机",   price: 9999,  img: "assets/miner-founder.png" }
 };
-let bCur = null, bQty = 1, bMethod = "stable", bChain = "BSC", bCurrency = "USDT";
+let bCur = null, bQty = 1, bMethod = "stable", bChain = "ACO", bCurrency = "USDT";
 function fmt(n){ return n.toLocaleString("en-US"); }
 
 function refreshSummary(){
