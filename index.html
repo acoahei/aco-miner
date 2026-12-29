@@ -168,6 +168,16 @@
   .qa-inrow input { flex:1; background:var(--bg); border:1px solid var(--line2); border-radius:12px; padding:12px; font-size:14.5px; color:var(--text); outline:none; font-family:inherit; }
   .qa-inrow input:focus { border-color:var(--green); }
   .qa-inrow button { flex:none; background:var(--green); color:#000; border:none; border-radius:12px; padding:0 20px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; }
+  #qaView { position:fixed; inset:0; z-index:80; background:var(--bg); display:none; flex-direction:column; }
+  #qaView .qa-head { display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line); }
+  #qaView .qa-head .t { font-size:17px; font-weight:800; }
+  #qaView .qa-head .s { font-size:12px; color:var(--muted); }
+  #qaView .qa-back { background:var(--bg2); border:1px solid var(--line2); color:var(--text); border-radius:10px; padding:8px 14px; font-size:14px; cursor:pointer; font-family:inherit; }
+  #qaView .qa-box { flex:1; display:flex; flex-direction:column; border:none; border-radius:0; margin:0; background:transparent; min-height:0; }
+  #qaView .qa-log { flex:1; max-height:none; min-height:0; }
+  .qa-entry { width:100%; text-align:left; background:var(--bg2); border:1px solid var(--green); border-radius:14px; padding:16px; margin-top:12px; cursor:pointer; font-family:inherit; color:var(--text); }
+  .qa-entry .t { font-size:16px; font-weight:800; }
+  .qa-entry .s { font-size:13px; color:var(--muted); margin-top:4px; line-height:1.6; }
   .rs-item { border-bottom:1px solid var(--line); padding:12px 0; }
   .rs-item .rt { font-weight:700; font-size:15px; }
   .rs-item .rb { font-size:13.5px; color:var(--text2); line-height:1.75; margin-top:4px; }
@@ -389,6 +399,25 @@
     </div>
   </section>
 
+  
+  <!-- ═══ 视图：AI 问答 ═══ -->
+  <div id="qaView">
+    <div class="qa-head">
+      <button class="qa-back" id="qaBack">← 返回</button>
+      <div><div class="t">AI 问答</div><div class="s">按官方规则自动回答 · 销售大赛 / 拉新活动 / 公链规则 / 活动指导</div></div>
+    </div>
+    <div class="qa-box">
+      <div class="qa-log" id="qaLog">
+        <div class="qa-a">你好，我是 ACO 小助手。奖品、门槛、榜单、拉新活动、质押回购，都可以直接问我；我的回答全部来自官方规则原文。<span class="src">提示：也可以在「排行」页下方「规则查询」里按关键词查全文。</span></div>
+      </div>
+      <div class="qa-chips" id="qaChips"></div>
+      <div class="qa-inrow">
+        <input id="qaInput" type="text" placeholder="输入你的问题，如：拉新活动怎么参加">
+        <button id="qaSend">问</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══ 面板：购买 ═══ -->
   <section class="panel" id="panel-buy">
     <div id="bShopView">
@@ -583,17 +612,8 @@
       <div class="rule"><span class="k">未达标</span><span class="v">名额直接取消，不顺延、不累积（官方团队顺延除外）</span></div>
       <div class="rule"><span class="k">开榜首月</span><span class="v">全部门槛减半，第二个月起恢复正常</span></div>
 
-      <div class="sec">智能问答（按官方规则自动回答）</div>
-      <div class="qa-box">
-        <div class="qa-log" id="qaLog">
-          <div class="qa-a">你好，我是活动小助手。奖品、门槛、榜单算法、发放规则，都可以直接问我；我的回答全部来自官方规则原文。<span class="src">提示：也可以在下方「规则查询」里按关键词查全文。</span></div>
-        </div>
-        <div class="qa-chips" id="qaChips"></div>
-        <div class="qa-inrow">
-          <input id="qaInput" type="text" placeholder="输入你的问题，如：门槛是多少">
-          <button id="qaSend">问</button>
-        </div>
-      </div>
+      <div class="sec">AI 问答（按官方规则自动回答）</div>
+      <button class="qa-entry" id="qaOpen"><div class="t">打开 AI 问答界面 →</div><div class="s">销售大赛、拉新活动、公链规则、拉新方法指导，有问题直接问，答案全部来自官方规则。</div></button>
 
       <div class="sec">规则查询</div>
       <div class="qa-inrow" style="margin-top:0">
@@ -1111,8 +1131,18 @@ const QA_KB = [
  {k:["质押","年化","收益"], q:"质押年化是多少？", a:"轻节点质押只有活期：动态年化 = 12% ×（0.05 ÷ 币价）^0.38，币价 0.05 时 12%、0.50 时 5%，最高 12%、最低 3%；质押那一刻的利率锁定不变，解押即停止计息；收益由回购的 ACO 发放。", src:"质押规则"},
  {k:["回购"], q:"回购规则是什么？", a:"回购有两个来源：矿机销售净利润的 40%，加上公链手续费与跨链桥费的 40%（生态回购）。当日回购额分 15 天线性买入，买回的 ACO 锁死永不卖出，两个来源分开公示。", src:"回购规则"},
  {k:["领取","自提","提现","gas"], q:"产出怎么领取？", a:"产出、团队奖励、质押收益都先记入你的「可领取余额」，由你本人随时自提，提币的 gas 由领取人付；余额长期有效，不过期、不没收。", src:"领取方式"}
+,
+ {k:["拉新","邀请","邀请码"], q:"拉新活动怎么参加？", a:"拉新活动是独立活动（不与销售大赛混分），两条赛道：①交易所邀请拉新——用邀请码拉新用户注册交易所，对方完成首笔真实交易、累计手续费 ≥5 U 算 1 个有效拉新，按季度结算；②会议邀请拉新——拉新用户注册 ACO Chat，对方参加过 ≥1 场会议（≥30 分钟）且 30 天内活跃 ≥3 天算有效，按月结算。奖品池共 250 台（合伙 227 / 超级 23）。", src:"拉新活动规则"},
+ {k:["交易所拉新","手续费减免","拉新奖励"], q:"交易所邀请拉新奖什么？", a:"被邀请人用邀请码注册享手续费减免 20%（注册后 90 天）。邀请人按季度有效拉新人数拿奖：≥10 人合伙 1 台，≥30 人共 2 台，≥60 人共 4 台，≥100 人共 7 台 + 超级 1 台；季度拉新王（第 1 名且 ≥150 人）另奖超级 2 台。每季奖品池约 37 台，达标才发、发完即止。交易所正式上线后启动。", src:"拉新活动规则"},
+ {k:["会议拉新","拉新会议","chat拉新"], q:"会议邀请拉新奖什么？", a:"ACO Chat 上线起办 6 个月、按月结算：月有效拉新 ≥20 人合伙 1 台，≥50 人共 2 台，≥120 人共 4 台；月度拉新王（第 1 名且 ≥200 人）另奖超级 1 台。每月奖品池约 17 台，达标才发、发完即止。", src:"拉新活动规则"},
+ {k:["拉新刷","拉新作弊","小号","自邀"], q:"拉新刷量会怎样？", a:"同设备、同 IP 段、同资金来源的批量注册不计；用自己小号自邀不计；交易所对敲刷手续费、会议挂机刷时长，核查后取消。处罚与销售大赛同一套：警告 → 取消当期 → 取消全年资格 + 追回奖品 + 公示。拉新只做一级：只奖直接邀请人，不做多级裂变。", src:"拉新活动规则"},
+ {k:["内容拉新","发视频","发帖","推广方法"], q:"内容拉新怎么做？（活动指导）", a:"做法：①发 ACO 相关短视频/帖子（讲加密会议、加密聊天这些真实卖点，不喊收益、不承诺回报）；②内容里带上你的专属邀请码/链接；③通过你的码注册并达到有效标准的用户，计你的拉新数。内容越真实、越像真人日常，转化越高；搬运和模板文案效果最差。", src:"活动指导"},
+ {k:["社群拉新","拉群","进群","建群"], q:"社群拉新怎么做？（活动指导）", a:"做法：①把官方社群（Telegram 官方群、ACO Chat 群组）分享到你自己的圈子；②进群只是第一步，对方留下来才算数——会议赛道的有效标准是参会 ≥1 场且 30 天活跃 ≥3 天；③多在群里组织真实会议和话题，留存比拉人头更重要。不要去别人的群里乱发广告，容易封号还伤品牌。", src:"活动指导"},
+ {k:["渠道","合作","群主","kol"], q:"渠道合作拉新怎么做？（活动指导）", a:"手里有社群、群主或 KOL 资源的，可以走渠道合作：申请专属邀请码，按有效拉新量结算，量大可谈超级、创始档奖励。合作前先谈清有效标准和核量方式（以后台数据为准），刷量渠道一经发现立即停码并取消资格。申请方式：通过官方渠道联系运营。", src:"活动指导"},
+ {k:["导流","生态","互导"], q:"生态导流怎么做？（活动指导）", a:"ACO 的产品之间可以互相导流：ACO Chat 的用户引导去交易所开户交易，交易所用户引导来 ACO Chat 开会聊天。对方在新产品里完成有效动作（首笔交易、首次参会），就计入对应赛道的拉新数。导流时讲清每个产品的真实用途，不要用与产品无关的噱头骗注册。", src:"活动指导"},
+ {k:["唤醒","老股东","激活","沉默"], q:"老股东怎么激活？（活动指导）", a:"存量股东里沉默的是大多数：①先私聊问候、同步上线与活动信息；②邀请他们参加一次线上会议、体验产品；③他们完成首笔交易或首次参会，你的拉新数和团队活跃都会涨。唤醒靠真实价值和活动信息，不要群发骚扰。", src:"活动指导"}
 ];
-const QA_CHIPS = ["奖品一共有多少台？","谁能参加评比？","达标门槛是多少？","团队榜怎么排名？","创始矿机怎么获得？","刷单会怎样？","我的排名在哪看？"];
+const QA_CHIPS = ["奖品一共有多少台？","达标门槛是多少？","团队榜怎么排名？","拉新活动怎么参加？","交易所邀请拉新奖什么？","会议邀请拉新奖什么？","内容拉新怎么做？","刷单会怎样？","我的排名在哪看？"];
 function qaAnswer(text){
   let best = null, bestScore = 0;
   QA_KB.forEach(e => {
@@ -1148,6 +1178,8 @@ QA_CHIPS.forEach(q => {
 });
 $("qaSend").addEventListener("click", () => qaAsk($("qaInput").value));
 $("qaInput").addEventListener("keydown", e => { if (e.key === "Enter") qaAsk($("qaInput").value); });
+$("qaOpen").addEventListener("click", () => { $("qaView").style.display = "flex"; });
+$("qaBack").addEventListener("click", () => { $("qaView").style.display = "none"; });
 
 /* ── 规则查询（全文检索）── */
 const RULES_IDX = [
