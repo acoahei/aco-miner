@@ -150,6 +150,30 @@
   .amodal .btns { display:flex; gap:12px; margin-top:18px; }
   .amodal .btns .btn { margin-top:0; }
   .amodal .btns .cancel { flex:0 0 38%; background:none; border:1px solid var(--line2); color:var(--text); box-shadow:none; }
+  .act-hero { border:1px solid var(--green); border-radius:16px; padding:18px 16px; background:var(--selbg); margin-top:16px; }
+  .act-hero .t { font-size:19px; font-weight:800; letter-spacing:1px; }
+  .act-hero .d { font-size:13.5px; color:var(--text2); line-height:1.75; margin-top:6px; }
+  .act-stats { display:flex; gap:10px; margin-top:14px; }
+  .act-stats .sc { flex:1; border:1px solid var(--line2); border-radius:12px; padding:12px 6px 10px; text-align:center; background:var(--bg2); }
+  .act-stats .n { font-size:19px; font-weight:800; color:var(--green); font-variant-numeric:tabular-nums; }
+  .act-stats .l { font-size:12px; color:var(--muted); margin-top:3px; }
+  .qa-box { border:1px solid var(--line2); border-radius:14px; padding:14px; background:var(--bg2); margin-top:12px; }
+  .qa-log { max-height:300px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .qa-q { align-self:flex-end; background:var(--selbg); border:1px solid var(--green); color:var(--text); border-radius:14px 14px 4px 14px; padding:9px 12px; font-size:14px; max-width:88%; line-height:1.65; }
+  .qa-a { align-self:flex-start; background:var(--bg); border:1px solid var(--line); color:var(--text); border-radius:14px 14px 14px 4px; padding:9px 12px; font-size:14px; max-width:92%; line-height:1.75; }
+  .qa-a .src { display:block; margin-top:6px; font-size:12px; color:var(--muted); }
+  .qa-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .qa-chips button { background:var(--bg); border:1px solid var(--line2); color:var(--text2); border-radius:999px; padding:7px 12px; font-size:13px; cursor:pointer; font-family:inherit; }
+  .qa-inrow { display:flex; gap:10px; margin-top:12px; }
+  .qa-inrow input { flex:1; background:var(--bg); border:1px solid var(--line2); border-radius:12px; padding:12px; font-size:14.5px; color:var(--text); outline:none; font-family:inherit; }
+  .qa-inrow input:focus { border-color:var(--green); }
+  .qa-inrow button { flex:none; background:var(--green); color:#000; border:none; border-radius:12px; padding:0 20px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .rs-item { border-bottom:1px solid var(--line); padding:12px 0; }
+  .rs-item .rt { font-weight:700; font-size:15px; }
+  .rs-item .rb { font-size:13.5px; color:var(--text2); line-height:1.75; margin-top:4px; }
+  .rs-item mark { background:rgba(164,210,51,.35); color:inherit; border-radius:3px; padding:0 2px; }
+  .prog { height:8px; border-radius:99px; background:var(--track); margin-top:8px; overflow:hidden; }
+  .prog i { display:block; height:100%; background:var(--green); border-radius:99px; }
   #bSubmitMsg { display:none; margin-top:18px; border:1px solid var(--green); border-radius:12px; padding:15px; font-size:14.5px; line-height:1.7; color:var(--text); background:var(--selbg); }
   #bSubmitMsg b { color:var(--green); }
   #bPayView { display:none; }
@@ -318,6 +342,21 @@
           </div>
         </div>
 
+        <div class="sec">我的排名 · 销售大赛</div>
+        <div class="row"><span class="k">参评资格</span><span class="v" id="mrElig" style="font-size:15.5px">—</span></div>
+        <div class="row"><span class="k">个人榜名次</span><span class="v" style="font-size:15.5px">上线后开始统计</span></div>
+        <div class="row"><span class="k">本月个人成交</span><span class="v">0<small>U</small></span></div>
+        <div id="mrTeamBlock">
+          <div class="row"><span class="k">团队榜名次</span><span class="v" style="font-size:15.5px">上线后开始统计</span></div>
+          <div class="row"><span class="k">我的团队冠军门槛</span><span class="v"><span id="mrLine1">—</span><small>U</small></span></div>
+          <div class="note" id="mrLineNote">团队门槛按团队人数的人均线计算：冠军 = 人数 ×100 U（保底 1 万），亚军 = 人数 ×50 U（保底 5,000），冠亚军团队伞下成员奖 = 人数 ×30 U（保底 3,000）。</div>
+          <div class="prog"><i style="width:0%"></i></div>
+          <div class="note">本月团队成交 0 U · 达标进度 0%（上线后实时统计）</div>
+        </div>
+        <div class="row"><span class="k">个人冠军门槛</span><span class="v">20,000<small>U</small></span></div>
+        <div class="row"><span class="k">个人榜前 30 门槛</span><span class="v">2,000<small>U</small></span></div>
+        <div class="note">销售大赛为一年活动：奖品矿机共 900 台（合伙 750 / 超级 125 / 创始 25），达标才发。完整规则与智能问答在「排行」页。</div>
+
         <div class="sec">发放记录</div>
         <div class="row"><span class="k">累计已发放</span><span class="v">0<small>ACO</small></span></div>
         <div class="note">正式上线后开始发放：自产与团队奖励每日发放一笔，这里会逐日列出每一笔发放记录。</div>
@@ -477,8 +516,27 @@
   <!-- ═══ 面板：排行榜 ═══ -->
   <section class="panel" id="panel-rank">
     <div class="pad">
-      <h1 class="pt">奖励排行榜</h1>
-      <div class="psub">有矿机即可参与 · 分团队榜与个人榜</div>
+      <h1 class="pt">销售大赛 · 活动中心</h1>
+      <div class="psub">排行榜 + 活动规则 + 智能问答，一页看全</div>
+
+      <div class="act-hero">
+        <div class="t">矿机销售大赛（一年活动）</div>
+        <div class="d">正式上线后开始，为期 12 个月。卖矿机、拼团队、争矿机：奖品全部是矿机，按月度、季度、年度名次发放，达标才发。</div>
+        <div class="act-stats">
+          <div class="sc"><div class="n">900 台</div><div class="l">奖品矿机总量</div></div>
+          <div class="sc"><div class="n">4 个</div><div class="l">榜单</div></div>
+          <div class="sc"><div class="n">12 个月</div><div class="l">活动周期</div></div>
+        </div>
+        <div class="d" style="margin-top:10px">合伙 750 台 · 超级 125 台 · 创始 25 台。创始矿机只在季度、半年度、年度场合出现，每月只出合伙与少量超级。</div>
+      </div>
+
+      <div class="sec">四个榜单</div>
+      <div class="rule"><span class="k">团队销售榜</span><span class="v">超级、创始参与；综合分 = 团队成交额 ×（1 + 伞下质押率），质押率按 30 天日均质押余额算</span></div>
+      <div class="rule"><span class="k">个人销售榜</span><span class="v">所有股东参与，按本人推荐成交额排名</span></div>
+      <div class="rule"><span class="k">新秀销售榜</span><span class="v">入局 90 天内的新人专属</span></div>
+      <div class="rule"><span class="k">黑马榜</span><span class="v">团队人数 &lt;300 人的团队，按人均成交增长额排名</span></div>
+      <div class="rule"><span class="k">参评资格</span><span class="v">股东（持有股东矿机）可参评；赠送股东只有分红、不参评；官方团队只计名次、不领奖，奖品顺延，官方团队成员以个人身份获奖照发</span></div>
+      <div class="rule"><span class="k">统计起点</span><span class="v">正式上线之日起算，此前数据不计入</span></div>
 
       <div class="rtabs">
         <button class="rtab on" id="rTabTeam">团队排行榜</button>
@@ -487,43 +545,62 @@
 
       <div class="rpanel on" id="rPanelTeam">
         <div class="big">暂未开始</div>
-        <div class="bignote">奖励排行榜将于正式上线后开始统计，此前数据不计入排名。</div>
-        <div class="note">开榜规则：自正式上线首日起算，此前持有与产出不计入排名。</div>
-        <div style="margin-top:48px">
-          <div class="rule"><span class="k">参与资格</span><span class="v">超级、创始（有团队奖励资格者）</span></div>
-          <div class="rule"><span class="k">排名依据</span><span class="v">团队奖励（ACO / 年）</span></div>
-          <div class="rule"><span class="k">统计起点</span><span class="v">正式上线之日起算</span></div>
-        </div>
-        <div class="myrank"><span class="mk">我的名次</span><span class="mv">上线后登录「我的矿机」查看你在本榜的名次</span></div>
+        <div class="bignote">排行榜将于正式上线后开始统计，此前数据不计入排名。</div>
+        <div class="myrank"><span class="mk">我的名次</span><span class="mv">登录「我的矿机」查看你的名次与专属门槛线</span></div>
         <div class="honor">
-          <div class="hrow"><span class="medal g1">冠军</span><span class="who2">— — —</span><span class="amt">—— ACO / 年</span></div>
-          <div class="hrow"><span class="medal">亚军</span><span class="who2">— — —</span><span class="amt">—— ACO / 年</span></div>
-          <div class="hrow"><span class="medal">季军</span><span class="who2">— — —</span><span class="amt">—— ACO / 年</span></div>
+          <div class="hrow"><span class="medal g1">冠军</span><span class="who2">— — —</span><span class="amt">季度起领创始矿机</span></div>
+          <div class="hrow"><span class="medal">亚军</span><span class="who2">— — —</span><span class="amt">超级矿机</span></div>
+          <div class="hrow"><span class="medal">季军</span><span class="who2">— — —</span><span class="amt">超级矿机</span></div>
         </div>
-        <div class="note" style="font-size:12.5px">上榜姓名将脱敏展示（示例：王*明，中间字以 * 代替）。前三名设荣誉位，上线出榜后点亮。</div>
+        <div class="note" style="font-size:12.5px">上榜姓名脱敏展示。前三名设荣誉位，上线出榜后点亮。</div>
         <div class="empty">—— 名单将于上线后公布 ——</div>
       </div>
 
       <div class="rpanel" id="rPanelPers">
         <div class="big">暂未开始</div>
-        <div class="bignote">奖励排行榜将于正式上线后开始统计，此前数据不计入排名。</div>
-        <div class="note">开榜规则：自正式上线首日起算，此前持有与产出不计入排名。</div>
-        <div style="margin-top:48px">
-          <div class="rule"><span class="k">参与资格</span><span class="v">全部有矿机的成员</span></div>
-          <div class="rule"><span class="k">排名依据</span><span class="v">个人合计产出（自产 ＋ 团队奖励，ACO / 年）</span></div>
-          <div class="rule"><span class="k">统计起点</span><span class="v">正式上线之日起算</span></div>
-        </div>
-        <div class="myrank"><span class="mk">我的名次</span><span class="mv">上线后登录「我的矿机」查看你在本榜的名次</span></div>
+        <div class="bignote">排行榜将于正式上线后开始统计，此前数据不计入排名。</div>
+        <div class="myrank"><span class="mk">我的名次</span><span class="mv">登录「我的矿机」查看你的名次与专属门槛线</span></div>
         <div class="honor">
-          <div class="hrow"><span class="medal g1">冠军</span><span class="who2">— — —</span><span class="amt">—— ACO / 年</span></div>
-          <div class="hrow"><span class="medal">亚军</span><span class="who2">— — —</span><span class="amt">—— ACO / 年</span></div>
-          <div class="hrow"><span class="medal">季军</span><span class="who2">— — —</span><span class="amt">—— ACO / 年</span></div>
+          <div class="hrow"><span class="medal g1">冠军</span><span class="who2">— — —</span><span class="amt">季度起领创始矿机</span></div>
+          <div class="hrow"><span class="medal">亚军</span><span class="who2">— — —</span><span class="amt">超级矿机</span></div>
+          <div class="hrow"><span class="medal">季军</span><span class="who2">— — —</span><span class="amt">超级矿机</span></div>
         </div>
-        <div class="note" style="font-size:12.5px">上榜姓名将脱敏展示（示例：王*明，中间字以 * 代替）。前三名设荣誉位，上线出榜后点亮。</div>
+        <div class="note" style="font-size:12.5px">上榜姓名脱敏展示。前三名设荣誉位，上线出榜后点亮。</div>
         <div class="empty">—— 名单将于上线后公布 ——</div>
       </div>
 
-      <footer>产出为项目方测算，实际结果不保证 · 矿机概念演示，非实物实拍</footer>
+      <div class="sec">奖品发放（每月）</div>
+      <div class="rule"><span class="k">合伙矿机</span><span class="v">个人榜前 30、新秀榜前 10、黑马榜前 5、冠军团队伞下销售前 5、亚军团队伞下销售前 3，各 1 台</span></div>
+      <div class="rule"><span class="k">超级矿机</span><span class="v">个人榜第 2–5 名、团队榜冠军团队长、新秀与黑马月度冠军，各 1 台</span></div>
+      <div class="rule"><span class="k">创始矿机</span><span class="v">月度不出；季度双榜冠军、半年度双榜冠军、年度总决赛与王冠加冕时发放</span></div>
+      <div class="rule"><span class="k">季度 / 年度</span><span class="v">季度赛叠加发放（双榜冠亚季军）；第 12 个月年度总决赛：双榜冠军各 3 台创始、亚军各 2 台、季军各 1 台</span></div>
+
+      <div class="sec">达标门槛（达标才发）</div>
+      <div class="rule"><span class="k">团队榜</span><span class="v">冠军 = 团队人数 ×100 U（保底 1 万 U）；亚军 = 人数 ×50 U（保底 5,000）；冠亚军团成员奖 = 人数 ×30 U（保底 3,000）</span></div>
+      <div class="rule"><span class="k">个人榜</span><span class="v">冠军线 20,000 U；第 2–5 名 8,000 U；前 30 名 2,000 U</span></div>
+      <div class="rule"><span class="k">新秀榜</span><span class="v">冠军 5,000 U；前 10 名 500 U</span></div>
+      <div class="rule"><span class="k">黑马榜</span><span class="v">冠军：人均成交增长 ≥50 U</span></div>
+      <div class="rule"><span class="k">未达标</span><span class="v">名额直接取消，不顺延、不累积（官方团队顺延除外）</span></div>
+
+      <div class="sec">智能问答（按官方规则自动回答）</div>
+      <div class="qa-box">
+        <div class="qa-log" id="qaLog">
+          <div class="qa-a">你好，我是活动小助手。奖品、门槛、榜单算法、发放规则，都可以直接问我；我的回答全部来自官方规则原文。<span class="src">提示：也可以在下方「规则查询」里按关键词查全文。</span></div>
+        </div>
+        <div class="qa-chips" id="qaChips"></div>
+        <div class="qa-inrow">
+          <input id="qaInput" type="text" placeholder="输入你的问题，如：门槛是多少">
+          <button id="qaSend">问</button>
+        </div>
+      </div>
+
+      <div class="sec">规则查询</div>
+      <div class="qa-inrow" style="margin-top:0">
+        <input id="rsInput" type="text" placeholder="输入关键词查规则，如：质押率 / 退款 / 创始">
+      </div>
+      <div id="rsList"></div>
+
+<footer>产出为项目方测算，实际结果不保证 · 矿机概念演示，非实物实拍</footer>
     </div>
   </section>
 
@@ -748,6 +825,18 @@ function renderAdd(key){
 function showMe(a){
   current = a;
   $("pName").textContent = a["姓名"];
+  (function(){
+    var team = a["团队总人数"] || 0;
+    var tier = a["级别"] || "";
+    $("mrElig").textContent = "股东 · " + tier + "（可参评）";
+    var tb = $("mrTeamBlock");
+    if (tier === "合伙") { tb.style.display = "none"; }
+    else {
+      tb.style.display = "";
+      $("mrLine1").textContent = fmt(Math.max(10000, team * 100));
+      $("mrLineNote").textContent = "你的团队 " + fmt(team) + " 人：冠军门槛 = 人数 ×100 U = " + fmt(team * 100) + " U（保底 1 万）；亚军 = ×50 U（保底 5,000）；成员奖 = ×30 U（保底 3,000）。";
+    }
+  })();
   $("pTier").textContent = a["级别"] + "矿机";
   $("pTeam").textContent = a["团队总人数"].toLocaleString("en-US");
   $("pAddr").textContent = a["登录地址"];
@@ -991,6 +1080,120 @@ fetch("anchor.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).th
   var an = document.getElementById("anchorNow");
   if (an && d.date) an.textContent = " · 当前锚价 " + d.price + " U（" + d.date + "）";
 }).catch(function(){});
+
+/* ── 活动智能问答（规则知识库，答案全部来自官方规则）── */
+const QA_KB = [
+ {k:["奖品","多少台","总量","奖池"], q:"奖品一共有多少台？", a:"奖品矿机共 900 台：合伙 750 台、超级 125 台、创始 25 台，在上线后 12 个月内按月度、季度、年度名次发完，其余封存。", src:"活动总则"},
+ {k:["怎么参加","如何参加","参与","资格","谁能"], q:"谁能参加评比？", a:"股东（持有股东矿机）都能参评：个人榜所有股东可上，团队榜由超级、创始参与。赠送股东只有分红、不参评。官方团队只计名次、不领奖，奖品顺延给下一名；官方团队成员以个人身份获奖照发。", src:"参评资格"},
+ {k:["赠送"], q:"赠送股东能参加吗？", a:"不能。赠送股东只有分红、没有矿机，不参与评比。如果一个人同时是股东，他用股东身份参评，赠送身份只管分红，两条线互不干扰。", src:"参评资格"},
+ {k:["门槛","达标","最低"], q:"达标门槛是多少？", a:"团队榜：冠军 = 团队人数 ×100 U（保底 1 万 U），亚军 = 人数 ×50 U（保底 5,000），冠亚军团成员奖 = 人数 ×30 U（保底 3,000）。个人榜：冠军 20,000 U、第 2–5 名 8,000 U、前 30 名 2,000 U。新秀榜：冠军 5,000 U、前 10 名 500 U。黑马榜冠军：人均成交增长 ≥50 U。季度门槛 = 月门槛 ×3。", src:"达标门槛"},
+ {k:["没达标","不达标","取消"], q:"没达标会怎样？", a:"达标才发：没达到门槛的名额直接取消，不顺延、不累积到下期（官方团队奖品顺延是唯一例外）。", src:"达标门槛"},
+ {k:["团队榜","综合分","怎么算","排名依据"], q:"团队榜怎么排名？", a:"团队销售榜只统计超级与创始：综合分 = 团队成交额 ×（1 + 伞下质押率）。成交额越大、伞下质押率越高，综合分越高。", src:"榜单规则"},
+ {k:["质押率"], q:"质押率怎么算？", a:"伞下质押率 = 团队成员 30 天日均质押余额 ÷ 累计到账 ACO。按 30 天日均计算，临时冲量没用；解押后日均会立刻往下掉。质押率只影响团队榜综合分，不单设质押榜。", src:"榜单规则"},
+ {k:["个人榜"], q:"个人榜怎么排名？", a:"个人销售榜所有股东可参与，按本人推荐成交的矿机销售额排名。月度前 30 名各得 1 台合伙矿机，第 2–5 名另得超级矿机。", src:"榜单规则"},
+ {k:["新秀"], q:"新秀榜是什么？", a:"新秀销售榜是入局 90 天内新人的专属榜：月度前 10 名各 1 台合伙矿机，月度冠军另得 1 台超级矿机。冠军门槛 5,000 U，前 10 名门槛 500 U。", src:"榜单规则"},
+ {k:["黑马"], q:"黑马榜是什么？", a:"黑马榜给中小团队：团队人数少于 300 人的团队参加，按人均成交增长额排名。月度前 5 名各 1 台合伙矿机，冠军另得 1 台超级矿机；冠军需人均增长 ≥50 U。", src:"榜单规则"},
+ {k:["创始","怎么拿","王冠"], q:"创始矿机怎么获得？", a:"创始矿机只在季度以上场合发放：季度双榜冠军、半年度双榜冠军、年度总决赛（双榜冠军各 3 台、亚军各 2 台、季军各 1 台）、开榜首期双榜冠军，以及年度王冠加冕 1 台。月度名次不发创始矿机。", src:"奖品发放"},
+ {k:["超级"], q:"超级矿机怎么获得？", a:"月度：个人榜第 2–5 名、团队榜冠军团队长、新秀榜与黑马榜月度冠军，各 1 台。季度双榜第 2–3 名、半年度双榜亚军、年度总决赛双榜第 2–5 名也发超级矿机。", src:"奖品发放"},
+ {k:["合伙"], q:"合伙矿机怎么获得？", a:"月度：个人榜前 30 名、新秀榜前 10 名、黑马榜前 5 名、冠军团队伞下销售前 5 名、亚军团队伞下销售前 3 名，各 1 台。季度、半年度、年度个人榜靠前名次也有合伙矿机。", src:"奖品发放"},
+ {k:["什么时候","何时","开始","多久","周期"], q:"活动什么时候开始、办多久？", a:"活动自正式上线之日起开始，为期 12 个月，期满结束。上线前的数据不计入排名。每月结算月度榜，每季结算季度赛，第 12 个月是年度总决赛。", src:"活动总则"},
+ {k:["发放","到账","什么时候发"], q:"奖品什么时候发？", a:"每期榜单结算并公示后发放。奖品矿机按获奖当天的锚价系数定产、有效期 1 年，产出规则与购买的矿机完全一样；产出先记入可领取余额，由你本人自提。", src:"奖品发放"},
+ {k:["锚价","系数","产量","产多少"], q:"奖品矿机的产量怎么定？", a:"和购买的矿机同一规则：按成交（获奖）当天的锚价定产，系数 = min(1, 0.05 ÷ 当天锚价)，锚价每日北京时间 12:00 更新；币价低于 0.05 时系数为 1，不增产。锁定的年产量一年内不变。", src:"定产规则"},
+ {k:["刷单","作弊","对倒","自买"], q:"刷单会怎样？", a:"只认收款系统实际到账的成交。自买自卖、对倒、关联地址循环成交一律不计；查实后取消当期资格、追回已发的奖品矿机，并公示。", src:"统计与防刷"},
+ {k:["退款","撤销"], q:"退款的订单算吗？", a:"不算。统计只认实际到账且未退款的成交，退款、撤销的订单会从成交额里扣除。", src:"统计与防刷"},
+ {k:["顺延","官方","直属"], q:"官方团队获奖怎么办？", a:"官方团队在团队榜只计名次、不领奖，团队奖品顺延给下一名；但官方团队的成员以个人身份在个人榜获奖的，照常发放。", src:"参评资格"},
+ {k:["叠加","多个榜","同时"], q:"一个人能拿多个奖吗？", a:"可以。同一人多榜获奖可叠加，比如同时拿个人榜、团队成员奖和新秀奖，互不冲突。", src:"奖品发放"},
+ {k:["排名","名次","在哪看","我的"], q:"我的排名在哪看？", a:"登录「我的矿机」，在「我的排名 · 销售大赛」里看：参评资格、个人榜与团队榜名次、本月成交、以及按你团队人数算出的专属门槛线和达标进度。上线后实时统计。", src:"我的排名"},
+ {k:["公示","名单","结果"], q:"获奖名单在哪看？", a:"每期榜单和发放名单都在本页（排行页）公示，发放记录可查；上榜姓名脱敏展示。", src:"公示"},
+ {k:["推荐奖励","15%","十五"], q:"推荐奖励和榜单奖品冲突吗？", a:"不冲突，是两笔独立激励：推荐别人买矿机得售价 15% 的 ACO（任何级别都有），榜单奖品是另按名次发的矿机，可以同时拿。", src:"推荐销售奖励"},
+ {k:["团队奖励","9%","11%","20%"], q:"团队奖励怎么算？", a:"合伙人节点年产出 4,800 颗：本人 4,000 + 上级超级 9%（360）+ 上级创始 11%（440），项目方额外释放、每日发放；创始直推的合伙人，创始拿满 20%（800）。平台只与创始结算。奖品矿机的产出同样触发这套奖励。", src:"团队奖励"},
+ {k:["质押","年化","收益"], q:"质押年化是多少？", a:"轻节点质押只有活期：动态年化 = 12% ×（0.05 ÷ 币价）^0.38，币价 0.05 时 12%、0.50 时 5%，最高 12%、最低 3%；质押那一刻的利率锁定不变，解押即停止计息；收益由回购的 ACO 发放。", src:"质押规则"},
+ {k:["回购"], q:"回购规则是什么？", a:"回购有两个来源：矿机销售净利润的 40%，加上公链手续费与跨链桥费的 40%（生态回购）。当日回购额分 15 天线性买入，买回的 ACO 锁死永不卖出，两个来源分开公示。", src:"回购规则"},
+ {k:["领取","自提","提现","gas"], q:"产出怎么领取？", a:"产出、团队奖励、质押收益都先记入你的「可领取余额」，由你本人随时自提，提币的 gas 由领取人付；余额长期有效，不过期、不没收。", src:"领取方式"}
+];
+const QA_CHIPS = ["奖品一共有多少台？","谁能参加评比？","达标门槛是多少？","团队榜怎么排名？","创始矿机怎么获得？","刷单会怎样？","我的排名在哪看？"];
+function qaAnswer(text){
+  let best = null, bestScore = 0;
+  QA_KB.forEach(e => {
+    let sc = 0;
+    e.k.forEach(kw => { if (text.includes(kw)) sc += kw.length; });
+    if (text === e.q) sc += 99;
+    if (sc > bestScore) { bestScore = sc; best = e; }
+  });
+  return bestScore > 0 ? best : null;
+}
+function qaPush(q, a, src){
+  const log = $("qaLog");
+  const qd = document.createElement("div"); qd.className = "qa-q"; qd.textContent = q; log.appendChild(qd);
+  const ad = document.createElement("div"); ad.className = "qa-a"; ad.textContent = a;
+  if (src) { const sp = document.createElement("span"); sp.className = "src"; sp.textContent = "依据：" + src; ad.appendChild(sp); }
+  log.appendChild(ad);
+  log.scrollTop = log.scrollHeight;
+}
+function qaAsk(text){
+  text = (text || "").trim();
+  if (!text) return;
+  const hit = qaAnswer(text);
+  if (hit) qaPush(text, hit.a, hit.src);
+  else qaPush(text, "这个问题在活动规则里没有直接写明。试试换个关键词问我，比如「门槛」「团队榜」「创始」「质押率」；也可以在下方「规则查询」里搜关键词看全文。", "未找到对应规则");
+  $("qaInput").value = "";
+}
+$("qaChips").innerHTML = "";
+QA_CHIPS.forEach(q => {
+  const b = document.createElement("button");
+  b.textContent = q;
+  b.addEventListener("click", () => qaAsk(q));
+  $("qaChips").appendChild(b);
+});
+$("qaSend").addEventListener("click", () => qaAsk($("qaInput").value));
+$("qaInput").addEventListener("keydown", e => { if (e.key === "Enter") qaAsk($("qaInput").value); });
+
+/* ── 规则查询（全文检索）── */
+const RULES_IDX = [
+ {t:"活动总则", b:"销售大赛为一年活动：正式上线后 12 个月，奖品矿机共 900 台（合伙 750 / 超级 125 / 创始 25），按月度、季度、年度名次发放，期满结束。上线前数据不计入排名。"},
+ {t:"参评资格", b:"股东（持有股东矿机）可参评；赠送股东只有分红、不参评；同时是股东的以股东身份参评。官方团队只计名次、不领奖，团队奖品顺延下一名；官方团队成员以个人身份获奖照发。"},
+ {t:"榜单定义", b:"团队销售榜（超级、创始）：综合分 = 团队成交额 ×（1 + 伞下质押率），质押率按 30 天日均质押余额算。个人销售榜：所有股东，按本人推荐成交额。新秀榜：入局 90 天内新人。黑马榜：团队人数 <300 人，按人均成交增长额。"},
+ {t:"合伙矿机发放", b:"月度：个人榜前 30、新秀榜前 10、黑马榜前 5、冠军团队伞下销售前 5、亚军团队伞下销售前 3，各 1 台。季度赛个人榜前 10、半年度赛个人榜前 20、年度总决赛个人榜第 11–34 名各 1 台。"},
+ {t:"超级矿机发放", b:"月度：个人榜第 2–5 名、团队榜冠军团队长、新秀与黑马月度冠军，各 1 台。季度双榜第 2–3 名、半年度双榜亚军、年度总决赛双榜第 2–5 名各 1 台。"},
+ {t:"创始矿机发放", b:"只在季度以上场合：季度双榜冠军、半年度双榜冠军各 1 台；年度总决赛双榜冠军各 3 台、亚军各 2 台、季军各 1 台；开榜首期双榜冠军各 1 台；年度王冠加冕 1 台。"},
+ {t:"达标门槛", b:"团队榜冠军 = 人数 ×100 U（保底 1 万）；亚军 = ×50 U（保底 5,000）；成员奖 = ×30 U（保底 3,000）。个人榜冠军 20,000 U、第 2–5 名 8,000 U、前 30 名 2,000 U。新秀榜冠军 5,000 U、前 10 名 500 U。黑马榜冠军人均增长 ≥50 U。季度门槛 = 月门槛 ×3；年度个人冠军 ≥20 万 U、团队冠军 = 人数 ×1,000 U（保底 10 万）。门槛每季度复核一次，调整提前公示、不追溯。"},
+ {t:"达标才发", b:"未达门槛的名额直接取消，不顺延、不累积（官方团队顺延除外）。同一人多榜获奖可叠加。"},
+ {t:"统计与防刷", b:"只认收款系统实际到账的 USDT/USDC，按付款人推荐关系归属；退款、撤销单扣除。自买自卖、对倒、关联地址循环成交不计；查实取消当期资格、追回奖品矿机并公示。"},
+ {t:"奖品矿机条款", b:"按获奖日锚价系数定产、有效期 1 年、产出规则与购买矿机一致；产出先入可领取余额，用户自提。"},
+ {t:"定产规则", b:"新矿机按成交日 24 小时均价锚价定产：系数 = min(1, 0.05 ÷ 锚价）；锚价每日北京时间 12:00 更新；锁定年产一年不变；币价低于 0.05 系数为 1，破发不增产。成交前确认窗会展示今日锚价与本单锁定产量。"},
+ {t:"团队奖励", b:"合伙人节点年产出 4,800 颗：本人 4,000 + 超级 9%（360)+ 创始 11%（440)，项目方额外释放、每日发放；创始直推拿满 20%（800)；超级产出触发其上级创始 11%。平台只与创始结算。"},
+ {t:"推荐销售奖励", b:"任何级别推荐卖出矿机，得售价 15%，以 ACO 发放；卖出的矿机挂在推荐人最顶层创始的伞下。与榜单奖品独立、可叠加。"},
+ {t:"团队奖励池", b:"项目方额外 1 亿颗，分 11 个月线性释放；币价低于 0.05 暂停释放，回到上方恢复，暂停额度顺延；释放直接到账，不默认质押。"},
+ {t:"回购", b:"矿机销售净利润 40% + 公链手续费与跨链桥费 40%（生态回购），合并执行、分开公示；当日回购额分 15 天线性买入，经护盘墙执行，买回锁死永不卖出。交易所收入暂不计入生态回购。"},
+ {t:"预售", b:"上线前预售 30 万 U 矿机，按 0.05 锚定定产（系数 1），上线起产出、1 年期；预售回购额约 10.2 万 U，自上线起分 15 天线性买入。"},
+ {t:"发行价护盘", b:"池外另备 50 万 USDT，在 0.05 / 0.048 / 0.046 三档设买单墙，只托发行价、不拉价；买回的 ACO 锁死。与回购分开记、分开公示。"},
+ {t:"质押", b:"轻节点质押只有活期：动态年化 = 12% ×（0.05 ÷ 币价）^0.38（0.05 时 12%、0.50 时 5%），最高 12%、最低 3%，随锚价每日北京时间 12:00 更新；进场锚定利率、解押即停息；收益由回购币发放；任何币不默认质押。"},
+ {t:"价格提升机制", b:"公链手续费与桥费 20% 直接销毁；交易所用 ACO 付手续费享折扣、平台收到的 ACO 全部锁仓；生态付费功能只收 ACO、收到的回流锁仓。"},
+ {t:"支付与结算", b:"矿机只能以 USDT 结算；支持 TRON / Ethereum / BSC / Polygon / Solana / ACO 公链的 USDT、USDC 直付，ACO 公链主推；ACO 一键支付按 24h 均价折算自动换成 USDT，项目方只收 USDT。"},
+ {t:"领取方式", b:"产出、团队奖励、释放、质押收益先记入可领取余额，持有人随时自提，gas 自付；余额长期有效，不过期、不没收。"},
+ {t:"其他", b:"矿工产出可自由卖出、不锁仓；项目方不承诺价格涨幅。赠送股东不发矿机、只享分红。"}
+];
+function rsRender(filter){
+  const list = $("rsList");
+  list.innerHTML = "";
+  const f = (filter || "").trim();
+  let n = 0;
+  RULES_IDX.forEach(r => {
+    if (f && !(r.t.includes(f) || r.b.includes(f))) return;
+    n++;
+    const d = document.createElement("div"); d.className = "rs-item";
+    const t = document.createElement("div"); t.className = "rt"; t.textContent = r.t;
+    const b = document.createElement("div"); b.className = "rb";
+    if (f) {
+      b.innerHTML = r.b.split(f).join("<mark>" + f + "</mark>");
+    } else b.textContent = r.b;
+    d.appendChild(t); d.appendChild(b); list.appendChild(d);
+  });
+  if (!n) list.innerHTML = '<div class="note" style="margin-top:12px">没有找到含这个关键词的规则，换个词试试，如：门槛、质押、回购、退款。</div>';
+}
+rsRender("");
+$("rsInput").addEventListener("input", e => rsRender(e.target.value));
+
 </script>
 </body>
 </html>
