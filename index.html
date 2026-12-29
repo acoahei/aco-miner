@@ -375,6 +375,17 @@
           <div class="note">按你的每天产出量匀速累计，每秒都在涨；每日 00:00 重新起算，正式发放以每日发放记录为准。</div>
         </div>
 
+        <div class="livebox">
+          <div class="live-head"><span class="live-dot"></span><span class="live-t">整体产出 · 全网存量矿机</span><span class="live-rate" id="liveRateNet"></span></div>
+          <div class="live-big"><span id="liveNet">0.0000</span><small>ACO · 今日累计</small></div>
+          <div class="live-sub">
+            <div><span class="lk">矿机总数</span><span class="lv">3,893 台</span></div>
+            <div><span class="lk">每天</span><span class="lv">≈112,603</span></div>
+            <div><span class="lk">每年</span><span class="lv">≈41,100,000</span></div>
+          </div>
+          <div class="note">全网存量矿机 3,893 台（创始 54 / 超级 297 / 合伙 3,542），整体产出为项目方测算，含团队奖励释放估算；正式上线后按链上实际产出统计。</div>
+        </div>
+
         <div class="sec">我的排名 · 销售大赛</div>
         <div class="row"><span class="k">参评资格</span><span class="v" id="mrElig" style="font-size:15.5px">—</span></div>
         <div class="row"><span class="k">个人榜名次</span><span class="v" style="font-size:15.5px">上线后开始统计</span></div>
@@ -913,12 +924,14 @@ function startLive(selfDay, teamDay, totDay){
   const fmtL = v => v.toLocaleString("en-US", {minimumFractionDigits:4, maximumFractionDigits:4});
   const ps = selfDay/86400, pt = teamDay/86400, pa = totDay/86400;
   $("liveRate").textContent = "+" + pa.toFixed(4) + " ACO/秒";
+  const netRateEl = $("liveRateNet"); if(netRateEl) netRateEl.textContent = "+" + (41100000/365/86400).toFixed(4) + " ACO/秒";
   const tick = () => {
     const now = new Date();
     const el = (now.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 1000;
     $("liveSelf").textContent = fmtL(ps * el);
     $("liveTeam").textContent = fmtL(pt * el);
     $("liveTot").textContent = fmtL(pa * el);
+    const netEl = $("liveNet"); if(netEl) netEl.textContent = fmtL((41100000/365/86400) * el);
   };
   tick();
   liveTimer = setInterval(tick, 100);
