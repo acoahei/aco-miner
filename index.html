@@ -137,6 +137,19 @@
   .pills button .rec { color:var(--green); font-size:11px; margin-left:4px; }
   .subbox { margin-top:14px; }
   .hidden { display:none; }
+  .amodal { position:fixed; inset:0; z-index:90; display:none; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.55); }
+  .amodal.open { display:flex; }
+  .amodal-card { width:100%; max-width:560px; max-height:88vh; overflow-y:auto; background:var(--bg2); border:1px solid var(--line2); border-bottom:none; border-radius:20px 20px 0 0; padding:22px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -18px 44px rgba(0,0,0,.35); }
+  .amodal-card h3 { font-size:17px; letter-spacing:1px; margin-bottom:6px; }
+  .amodal-card .sub { font-size:13px; color:var(--muted); line-height:1.7; }
+  .amodal .arow { display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14.5px; }
+  .amodal .arow .k { color:var(--muted); flex:none; }
+  .amodal .arow .v { font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .amodal .arow .v.big { color:var(--green); font-size:17px; }
+  .amodal .warn { margin-top:14px; font-size:13px; line-height:1.75; color:var(--text2); border:1px solid var(--line2); border-radius:12px; padding:12px 13px; background:var(--bg); }
+  .amodal .btns { display:flex; gap:12px; margin-top:18px; }
+  .amodal .btns .btn { margin-top:0; }
+  .amodal .btns .cancel { flex:0 0 38%; background:none; border:1px solid var(--line2); color:var(--text); box-shadow:none; }
   #bSubmitMsg { display:none; margin-top:18px; border:1px solid var(--green); border-radius:12px; padding:15px; font-size:14.5px; line-height:1.7; color:var(--text); background:var(--selbg); }
   #bSubmitMsg b { color:var(--green); }
   #bPayView { display:none; }
@@ -633,6 +646,24 @@
     </div>
   </section>
 
+  <div class="amodal" id="anchorModal">
+    <div class="amodal-card">
+      <h3>成交前确认 · 按今日锚价定产</h3>
+      <p class="sub">矿机的年产币数按成交当天的锚价（24 小时均价口径，每日北京时间 12:00 更新）锁定，买定之后一年内不随币价涨跌调整。</p>
+      <div class="arow"><span class="k">本单</span><span class="v" id="amOrder">—</span></div>
+      <div class="arow"><span class="k">今日锚价</span><span class="v" id="amAnchor">—</span></div>
+      <div class="arow"><span class="k">定产系数</span><span class="v" id="amCoef">—</span></div>
+      <div class="arow"><span class="k">该档年产（0.05 价位）</span><span class="v" id="amBase">—</span></div>
+      <div class="arow"><span class="k">本单锁定年产</span><span class="v big" id="amLocked">—</span></div>
+      <div class="arow"><span class="k">约合每日</span><span class="v" id="amDaily">—</span></div>
+      <div class="arow"><span class="k">有效期</span><span class="v">1 年（锁定不变）</span></div>
+      <p class="warn">提示：币价高于 0.05 时，同样价钱买到的矿机，年产币数会按系数减少（如锚价 0.10 时年产减半）。请确认你看到的是今日锚价和上面这笔锁定产量，再决定是否购买。</p>
+      <div class="btns">
+        <button class="btn cancel" id="amCancel">再想想</button>
+        <button class="btn" id="amConfirm">确认购买</button>
+      </div>
+    </div>
+  </div>
   <div id="buyBar">
     <div class="in">
       <div class="sum"><div class="m" id="bbMain">选一档矿机开始</div><div class="a" id="bbSub">点任意一档的「购买」进入下单</div></div>
@@ -847,7 +878,30 @@ document.querySelectorAll("#bCurPills button").forEach(b =>
     document.querySelectorAll("#bCurPills button").forEach(x => x.classList.toggle("on", x === b));
     refreshSummary();
   }));
-$("bSubmitBtn").addEventListener("click", () => {
+function todayAnchor(){
+  if (window.ANCHOR_TODAY > 0) return window.ANCHOR_TODAY;
+  const v = parseFloat(($("cAnchor") || {}).value);
+  return v > 0 ? v : 0.05;
+}
+function openAnchorModal(){
+  if(!bCur) return;
+  const anchor = todayAnchor();
+  const coef = Math.min(1, 0.05 / anchor);
+  const base = CALC_BASE[bCur] || 0;
+  const locked = base * coef * bQty;
+  $("amOrder").textContent = TIERS[bCur].name + " × " + bQty + " · " + fmt(TIERS[bCur].price * bQty) + " " + bCurrency;
+  $("amAnchor").textContent = anchor + " U";
+  $("amCoef").textContent = coef.toFixed(4).replace(/0+$/,"").replace(/\.$/,"") + "（0.05 ÷ 今日锚价，最高 1）";
+  $("amBase").textContent = fmt(base) + " ACO / 年";
+  $("amLocked").textContent = fmt(Math.round(locked)) + " ACO / 年";
+  $("amDaily").textContent = "≈" + (locked / 365).toFixed(2) + " ACO / 天";
+  $("anchorModal").classList.add("open");
+}
+$("bSubmitBtn").addEventListener("click", openAnchorModal);
+$("amCancel").addEventListener("click", () => $("anchorModal").classList.remove("open"));
+$("anchorModal").addEventListener("click", e => { if(e.target === $("anchorModal")) $("anchorModal").classList.remove("open"); });
+$("amConfirm").addEventListener("click", () => {
+  $("anchorModal").classList.remove("open");
   const msg = $("bSubmitMsg");
   msg.style.display = "block";
   msg.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -932,6 +986,7 @@ $("rTabPers").addEventListener("click", () => showRankTab("pers"));
 fetch("anchor.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !(d.price > 0)) return;
   var inp = document.getElementById("cAnchor");
+  window.ANCHOR_TODAY = d.price;
   if (inp) { inp.value = d.price; if (typeof runCalc === "function") runCalc(); }
   var an = document.getElementById("anchorNow");
   if (an && d.date) an.textContent = " · 当前锚价 " + d.price + " U（" + d.date + "）";
