@@ -440,7 +440,7 @@
         </div>
         <div class="add-count" id="addCount"></div>
         <div class="add-list" id="addList"></div>
-        <div class="note">新增记录自 2026-12-28 起累计</div>
+        <div class="note">团队新增自正式上线之日起算：上线当天团队名单为基准，上线后新加入的成员才计入本日 / 本周 / 本月 / 一年内新增。</div>
 
         <footer>数据更新于 2026-12-28<br>产出为项目方测算，实际结果不保证 · 矿机概念演示，非实物实拍</footer>
       </div>
@@ -892,7 +892,13 @@ function highestTier(a){
   if(a["矿机构成"]["超级"]) return "超级";
   return "合伙";
 }
+const LAUNCHED = false; // 正式上线后改 true：团队新增自上线日起算，上线日名单为基准
 function renderAdd(key){
+  if(!LAUNCHED){
+    $("addCount").innerHTML = "新增 <b>0</b> 人";
+    $("addList").innerHTML = '<div class="add-row"><span>暂无新增</span><span class="tag">上线后开始统计</span></div>';
+    return;
+  }
   const w = current[key];
   $("addCount").innerHTML = "新增 <b>" + w["人数"] + "</b> 人";
   $("addList").innerHTML = w["名单"].map(p =>
