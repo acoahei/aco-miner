@@ -186,6 +186,7 @@
   .prog i { display:block; height:100%; background:var(--green); border-radius:99px; }
   #bSubmitMsg { display:none; margin-top:18px; border:1px solid var(--green); border-radius:12px; padding:15px; font-size:14.5px; line-height:1.7; color:var(--text); background:var(--selbg); }
   #bSubmitMsg b { color:var(--green); }
+  #celeCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:999; opacity:1; transition:opacity .45s ease; }
   #bPayView { display:none; }
   .calcIn { width:100%; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; padding:13px 14px; font-size:16px; color:var(--text); outline:none; margin-top:12px; transition:border-color .2s ease,box-shadow .2s ease; }
   .calcIn:focus { border-color:var(--green); box-shadow:var(--focus-ring); }
@@ -1098,11 +1099,69 @@ function openAnchorModal(){
 $("bSubmitBtn").addEventListener("click", openAnchorModal);
 $("amCancel").addEventListener("click", () => $("anchorModal").classList.remove("open"));
 $("anchorModal").addEventListener("click", e => { if(e.target === $("anchorModal")) $("anchorModal").classList.remove("open"); });
+/* 购买成功庆祝动画：礼花桶彩带 + 烟花（品牌绿/白/金，约 3 秒，点不穿透） */
+function celebrate(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("celeCanvas"), ctx = cv.getContext("2d");
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  cv.style.display = "block"; cv.style.opacity = "1";
+  const COLORS = ["#A4D233", "#C6E88A", "#FFFFFF", "#FFD76A", "#7FB31F"];
+  const parts = [];
+  // 礼花桶：左右下角各一发彩带喷射
+  [ {x: W*0.06, vx: 1}, {x: W*0.94, vx: -1} ].forEach(c => {
+    for (let i = 0; i < 90; i++){
+      const a = (-90 + (Math.random()*44 - 22) * 1) * Math.PI/180, sp = 11 + Math.random()*9;
+      parts.push({ t:"c", x: c.x, y: H + 6, vx: Math.sin(a)*sp*c.vx + Math.cos(a)*sp*0.35*c.vx, vy: -Math.abs(Math.cos(a))*sp - 4,
+        w: 5 + Math.random()*5, h: 8 + Math.random()*7, rot: Math.random()*Math.PI, vr: (Math.random()-0.5)*0.3,
+        col: COLORS[i % COLORS.length], life: 150 + Math.random()*60 });
+    }
+  });
+  // 烟花：三发升空后炸开
+  const rockets = [0.3, 0.5, 0.7].map((fx, i) => ({ x: W*fx, y: H, vy: -(13.5 + Math.random()*2.5), fuse: 34 + i*13, col: COLORS[i % COLORS.length] }));
+  let frame = 0;
+  (function tick(){
+    frame++;
+    ctx.clearRect(0, 0, W, H);
+    rockets.forEach(r => {
+      if (r.fuse > 0){
+        r.y += r.vy; r.fuse--;
+        ctx.globalAlpha = 0.85; ctx.fillStyle = r.col;
+        ctx.beginPath(); ctx.arc(r.x, r.y, 2.4, 0, 7); ctx.fill();
+        if (r.fuse === 0){
+          for (let i = 0; i < 70; i++){
+            const a = i/70*Math.PI*2, sp = 2 + Math.random()*4.6;
+            parts.push({ t:"s", x: r.x, y: r.y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, r: 1.6 + Math.random()*1.6, col: r.col, life: 62 + Math.random()*26 });
+          }
+        }
+      }
+    });
+    for (let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i];
+      if (--p.life <= 0){ parts.splice(i, 1); continue; }
+      if (p.t === "c"){
+        p.vy += 0.22; p.vx *= 0.99; p.vy *= 0.995; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.min(1, p.life/40);
+        ctx.fillStyle = p.col; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h * (0.35 + Math.abs(Math.sin(frame*0.11 + p.rot))*0.65));
+        ctx.restore();
+      } else {
+        p.vy += 0.045; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = Math.min(1, p.life/30);
+        ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (frame < 190){ requestAnimationFrame(tick); }
+    else { cv.style.opacity = "0"; setTimeout(() => { cv.style.display = "none"; ctx.clearRect(0, 0, W, H); }, 480); }
+  })();
+}
 $("amConfirm").addEventListener("click", () => {
   $("anchorModal").classList.remove("open");
   const msg = $("bSubmitMsg");
   msg.style.display = "block";
   msg.scrollIntoView({ block: "center", behavior: "smooth" });
+  celebrate();
 });
 
 /* 产出测算器 */
@@ -1331,5 +1390,6 @@ $("rsInput").addEventListener("input", e => rsRender(e.target.value));
   tick(); setInterval(tick, 100);
 })();
 </script>
+<canvas id="celeCanvas" style="display:none"></canvas>
 </body>
 </html>
