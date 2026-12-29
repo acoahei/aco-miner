@@ -230,6 +230,19 @@
   .totbox .ty .tv { font-size:42px; font-weight:800; line-height:1.12; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .totbox .td2 .tv { font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .totbox .tv small { font-size:12px; color:var(--muted); font-weight:600; margin-left:4px; }
+  /* 实时产出 */
+  .livebox { margin-top:26px; border:1px solid var(--line2); border-radius:14px; padding:16px 15px 12px; }
+  .live-head { display:flex; align-items:center; gap:8px; }
+  .live-dot { width:8px; height:8px; border-radius:50%; background:var(--green); flex:none; animation:livePulse 1.6s infinite; }
+  @keyframes livePulse { 0%{box-shadow:0 0 0 0 rgba(164,210,51,.45)} 70%{box-shadow:0 0 0 8px rgba(164,210,51,0)} 100%{box-shadow:0 0 0 0 rgba(164,210,51,0)} }
+  .live-t { font-size:14px; font-weight:700; letter-spacing:1px; }
+  .live-rate { margin-left:auto; font-size:12.5px; color:var(--green); font-weight:700; font-variant-numeric:tabular-nums; }
+  .live-big { margin-top:10px; font-size:36px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .live-big small { font-size:12px; color:var(--muted); font-weight:600; margin-left:4px; }
+  .live-sub { display:flex; gap:26px; margin-top:8px; flex-wrap:wrap; }
+  .live-sub .lk { font-size:12.5px; color:var(--muted); margin-right:7px; }
+  .live-sub .lv { font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .livebox .note { margin-top:10px; }
   /* 底栏购买键静态小星标 */
   #tabbar .buy-dot { position:absolute; top:16px; right:calc(50% - 25px); width:9px; height:9px; background:var(--green); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; z-index:2; pointer-events:none; }
 
@@ -350,6 +363,16 @@
             <div class="ty"><div class="tl">每年</div><div class="tv"><span id="totYear"></span><small>ACO</small></div></div>
             <div class="td2"><div class="tl">每天</div><div class="tv"><span id="totDay"></span><small>ACO</small></div></div>
           </div>
+        </div>
+
+        <div class="livebox">
+          <div class="live-head"><span class="live-dot"></span><span class="live-t">实时产出 · 今日累计</span><span class="live-rate" id="liveRate"></span></div>
+          <div class="live-big"><span id="liveTot">0.0000</span><small>ACO</small></div>
+          <div class="live-sub">
+            <div><span class="lk">自产</span><span class="lv" id="liveSelf">0.0000</span></div>
+            <div><span class="lk">团队奖励</span><span class="lv" id="liveTeam">0.0000</span></div>
+          </div>
+          <div class="note">按你的每天产出量匀速累计，每秒都在涨；每日 00:00 重新起算，正式发放以每日发放记录为准。</div>
         </div>
 
         <div class="sec">我的排名 · 销售大赛</div>
@@ -876,11 +899,29 @@ function showMe(a){
   $("teamMakeup").textContent = "伞下超级 " + tr["伞下超级台数"] + " 台 · 合伙 " + tr["伞下合伙台数"] + " 台 · 其中直推合伙 " + tr["直推合伙数"] + " 人";
   $("totDay").textContent = a.fmt["合计每天"];
   $("totYear").textContent = a.fmt["合计每年"];
+  startLive(a["自产"]["每天"], a["团队奖励"]["每天"], a["合计"]["每天"]);
   document.querySelectorAll("#addTabs button").forEach(b => b.classList.toggle("on", b.dataset.k === "本日新增"));
   renderAdd("本日新增");
   $("loginView").style.display = "none";
   $("meView").style.display = "block";
   window.scrollTo(0, 0);
+}
+let liveTimer = null;
+function stopLive(){ if(liveTimer){ clearInterval(liveTimer); liveTimer = null; } }
+function startLive(selfDay, teamDay, totDay){
+  stopLive();
+  const fmtL = v => v.toLocaleString("en-US", {minimumFractionDigits:4, maximumFractionDigits:4});
+  const ps = selfDay/86400, pt = teamDay/86400, pa = totDay/86400;
+  $("liveRate").textContent = "+" + pa.toFixed(4) + " ACO/秒";
+  const tick = () => {
+    const now = new Date();
+    const el = (now.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 1000;
+    $("liveSelf").textContent = fmtL(ps * el);
+    $("liveTeam").textContent = fmtL(pt * el);
+    $("liveTot").textContent = fmtL(pa * el);
+  };
+  tick();
+  liveTimer = setInterval(tick, 100);
 }
 function doLogin(){
   const raw = $("mAddrInput").value.trim().toLowerCase();
@@ -897,6 +938,7 @@ $("mAddrInput").addEventListener("keydown", e => { if(e.key === "Enter") doLogin
 $("logoutBtn").addEventListener("click", () => {
   try { sessionStorage.removeItem("minerAddr"); } catch(e) {}
   current = null;
+  stopLive();
   $("meView").style.display = "none";
   $("loginView").style.display = "block";
   $("mAddrInput").value = "";
