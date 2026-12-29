@@ -243,6 +243,18 @@
   .live-sub .lk { font-size:12.5px; color:var(--muted); margin-right:7px; }
   .live-sub .lv { font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
   .livebox .note { margin-top:10px; }
+  /* 全网挖矿池倒计时 */
+  .poolbox { margin-top:26px; border:1px solid var(--green); border-radius:16px; padding:18px 16px 12px; background:var(--selbg); }
+  .pool-head { display:flex; align-items:center; gap:8px; }
+  .pool-t { font-size:15px; font-weight:800; letter-spacing:1px; }
+  .pool-rate { margin-left:auto; font-size:12.5px; color:var(--green); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .pool-big { margin-top:10px; font-size:32px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .pool-big small { font-size:12px; color:var(--muted); font-weight:600; margin-left:4px; }
+  .pool-bar { margin-top:12px; height:8px; border-radius:99px; background:var(--line2); overflow:hidden; }
+  .pool-bar i { display:block; height:100%; width:0%; background:var(--green); border-radius:99px; }
+  .pool-sub { display:flex; justify-content:space-between; gap:8px; margin-top:9px; font-size:12.5px; color:var(--muted); flex-wrap:wrap; }
+  .pool-sub b { color:var(--text); font-variant-numeric:tabular-nums; }
+  .poolbox .note { margin-top:10px; }
   /* 底栏购买键静态小星标 */
   #tabbar .buy-dot { position:absolute; top:16px; right:calc(50% - 25px); width:9px; height:9px; background:var(--green); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z'/%3E%3C/svg%3E") center/contain no-repeat; z-index:2; pointer-events:none; }
 
@@ -459,6 +471,14 @@
     <div id="bShopView">
       <div class="imgbox"><img src="assets/miner-lineup.png" alt="ACO 矿机"></div>
       <div class="pad">
+
+        <div class="poolbox">
+          <div class="pool-head"><span class="live-dot"></span><span class="pool-t">全网挖矿池 · 剩余待开采</span><span class="pool-rate">每秒 −1.3042 颗</span></div>
+          <div class="pool-big"><span id="poolLeft">550,000,000.0000</span><small>ACO</small></div>
+          <div class="pool-bar"><i id="poolBarFill"></i></div>
+          <div class="pool-sub"><span>挖矿池总量 550,000,000</span><span>已开采 <b id="poolMined">0.0000</b></span><span>剩余 <b id="poolPct">100%</b></span></div>
+          <div class="note">ACO 总量 10 亿封顶，其中 5.5 亿只能靠挖矿产出，挖完即止、永不增发。矿机卖得越多、挖得越快，每天约减少 112,603 颗；池子挖完之后，再买矿机也无币可挖。当前按存量矿机产出速度测算，正式上线后切换为链上实时数据。</div>
+        </div>
 
         <div class="sec" style="margin-top:34px">收益从哪来</div>
         <div class="src3">
@@ -1288,6 +1308,21 @@ function rsRender(filter){
 rsRender("");
 $("rsInput").addEventListener("input", e => rsRender(e.target.value));
 
+</script>
+<script>
+(function(){
+  var POOL = 550000000, RATE = 41100000/365/86400, T0 = Date.now();
+  function f4(v){ return v.toLocaleString("en-US",{minimumFractionDigits:4, maximumFractionDigits:4}); }
+  function tick(){
+    var el = (Date.now()-T0)/1000, mined = RATE*el, left = Math.max(0, POOL-mined);
+    var L=document.getElementById("poolLeft"), M=document.getElementById("poolMined"), P=document.getElementById("poolPct"), B=document.getElementById("poolBarFill");
+    if(L) L.textContent = f4(left);
+    if(M) M.textContent = f4(mined);
+    if(P) P.textContent = (left/POOL*100).toFixed(4) + "%";
+    if(B) B.style.width = (mined/POOL*100) + "%";
+  }
+  tick(); setInterval(tick, 100);
+})();
 </script>
 </body>
 </html>
