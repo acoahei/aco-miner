@@ -376,13 +376,15 @@
         </div>
 
         <div class="livebox">
-          <div class="live-head"><span class="live-dot"></span><span class="live-t">整体产出 · 全网存量矿机</span><span class="live-rate" id="liveRateNet"></span></div>
+          <div class="live-head"><span class="live-dot"></span><span class="live-t">整体产出 · 本人及团队</span><span class="live-rate" id="liveRateNet"></span></div>
           <div class="live-big"><span id="liveNet">0.0000</span><small>ACO · 今日累计</small></div>
           <div class="live-sub">
-            <div><span class="lk">矿机总数</span><span class="lv">3,893 台</span></div>
-            <div><span class="lk">每天</span><span class="lv">≈112,603</span></div>
-            <div><span class="lk">每年</span><span class="lv">≈41,100,000</span></div>
+            <div><span class="lk">整体每年</span><span class="lv" id="grossYear">—</span></div>
+            <div><span class="lk">整体每天</span><span class="lv" id="grossDay">—</span></div>
+            <div><span class="lk">其中归你</span><span class="lv" id="grossMine">—</span></div>
           </div>
+          <div class="note">整体产出 = 你本人自产 + 你伞下全部矿机的产出（超级按 40,181 颗/台/年、合伙按 4,000 颗/台/年测算）；其中归你的是自产与团队奖励合计，见上方「合计」。</div>
+        </div>
           <div class="note">全网存量矿机 3,893 台（创始 54 / 超级 297 / 合伙 3,542），整体产出为项目方测算，含团队奖励释放估算；正式上线后按链上实际产出统计。</div>
         </div>
 
@@ -910,7 +912,7 @@ function showMe(a){
   $("teamMakeup").textContent = "伞下超级 " + tr["伞下超级台数"] + " 台 · 合伙 " + tr["伞下合伙台数"] + " 台 · 其中直推合伙 " + tr["直推合伙数"] + " 人";
   $("totDay").textContent = a.fmt["合计每天"];
   $("totYear").textContent = a.fmt["合计每年"];
-  startLive(a["自产"]["每天"], a["团队奖励"]["每天"], a["合计"]["每天"]);
+  startLive(a["自产"]["每天"], a["团队奖励"]["每天"], a["合计"]["每天"], a["自产"]["每年"] + a["团队奖励"]["伞下超级台数"]*40181 + a["团队奖励"]["伞下合伙台数"]*4000, a.fmt["合计每年"]);
   document.querySelectorAll("#addTabs button").forEach(b => b.classList.toggle("on", b.dataset.k === "本日新增"));
   renderAdd("本日新增");
   $("loginView").style.display = "none";
@@ -919,19 +921,23 @@ function showMe(a){
 }
 let liveTimer = null;
 function stopLive(){ if(liveTimer){ clearInterval(liveTimer); liveTimer = null; } }
-function startLive(selfDay, teamDay, totDay){
+function startLive(selfDay, teamDay, totDay, grossYear, mineYearStr){
   stopLive();
   const fmtL = v => v.toLocaleString("en-US", {minimumFractionDigits:4, maximumFractionDigits:4});
   const ps = selfDay/86400, pt = teamDay/86400, pa = totDay/86400;
   $("liveRate").textContent = "+" + pa.toFixed(4) + " ACO/秒";
-  const netRateEl = $("liveRateNet"); if(netRateEl) netRateEl.textContent = "+" + (41100000/365/86400).toFixed(4) + " ACO/秒";
+  const pg = grossYear/365/86400;
+  const netRateEl = $("liveRateNet"); if(netRateEl) netRateEl.textContent = "+" + pg.toFixed(4) + " ACO/秒";
+  const gyEl = $("grossYear"); if(gyEl) gyEl.textContent = Math.round(grossYear).toLocaleString("en-US");
+  const gdEl = $("grossDay"); if(gdEl) gdEl.textContent = (grossYear/365).toLocaleString("en-US", {minimumFractionDigits:1, maximumFractionDigits:1});
+  const gmEl = $("grossMine"); if(gmEl) gmEl.textContent = mineYearStr + " / 年";
   const tick = () => {
     const now = new Date();
     const el = (now.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 1000;
     $("liveSelf").textContent = fmtL(ps * el);
     $("liveTeam").textContent = fmtL(pt * el);
     $("liveTot").textContent = fmtL(pa * el);
-    const netEl = $("liveNet"); if(netEl) netEl.textContent = fmtL((41100000/365/86400) * el);
+    const netEl = $("liveNet"); if(netEl) netEl.textContent = fmtL(pg * el);
   };
   tick();
   liveTimer = setInterval(tick, 100);
