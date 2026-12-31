@@ -187,6 +187,7 @@
   #bSubmitMsg { display:none; margin-top:18px; border:1px solid var(--green); border-radius:12px; padding:15px; font-size:14.5px; line-height:1.7; color:var(--text); background:var(--selbg); }
   #bSubmitMsg b { color:var(--green); }
   #celeCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:999; opacity:1; transition:opacity .45s ease; }
+  #celeVideo { display:none; width:100%; margin-top:18px; border-radius:16px; background:#000; }
   #bPayView { display:none; }
   .calcIn { width:100%; background:var(--bg2); border:1px solid var(--line2); border-radius:12px; padding:13px 14px; font-size:16px; color:var(--text); outline:none; margin-top:12px; transition:border-color .2s ease,box-shadow .2s ease; }
   .calcIn:focus { border-color:var(--green); box-shadow:var(--focus-ring); }
@@ -591,6 +592,7 @@
         <div class="note" id="bSumNote"></div>
 
         <button class="btn" id="bSubmitBtn">提交订单</button>
+        <video id="celeVideo" muted playsinline preload="none" style="display:none"></video>
         <div id="bSubmitMsg"><b>购买通道将于正式上线时开启。</b><br>上线后在本页即可直接下单支付，矿机自动开通。</div>
 
         <button class="backlink" id="bPayBack">← 重新选择矿机</button>
@@ -1040,6 +1042,9 @@ function openPay(key){
   $("bPayImg").src = TIERS[key].img;
   $("bPayTitle").textContent = "购买" + TIERS[key].name;
   $("bSubmitMsg").style.display = "none";
+  const cvEl = $("celeVideo");
+  if (cvEl){ cvEl.style.display = "none"; try { cvEl.pause(); } catch(e){} }
+  preloadCeleVideo();
   bbMode = "pay";
   refreshSummary();
   updBuyBar();
@@ -1101,6 +1106,40 @@ function openAnchorModal(){
 $("bSubmitBtn").addEventListener("click", openAnchorModal);
 $("amCancel").addEventListener("click", () => $("anchorModal").classList.remove("open"));
 $("anchorModal").addEventListener("click", e => { if(e.target === $("anchorModal")) $("anchorModal").classList.remove("open"); });
+/* 购买成功庆祝动画（视频版）：按所购档位播放对应庆祝视频，全幅呈现在成功展示区，播完停在末帧、下方衔接原有成功文案；视频加载或播放失败时回退下方 canvas 礼花版，不留空白 */
+const CELE_VIDEOS = { founder: "assets/celebration-founder.mp4", super: "assets/celebration-super.mp4", partner: "assets/celebration-partner.mp4" };
+let celeVideoBroken = false;
+function preloadCeleVideo(){
+  const v = $("celeVideo");
+  if (!v || !bCur || !CELE_VIDEOS[bCur] || celeVideoBroken) return;
+  const src = CELE_VIDEOS[bCur];
+  if (v.getAttribute("src") !== src) v.src = src;
+  v.preload = "auto";
+  try { v.load(); } catch(e){}
+}
+function celebratePurchase(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const v = $("celeVideo");
+  const src = bCur && CELE_VIDEOS[bCur];
+  if (!v || !src || celeVideoBroken){ celebrate(); return; }
+  if (v.getAttribute("src") !== src){ v.src = src; try { v.load(); } catch(e){} }
+  v.style.display = "block";
+  try { v.currentTime = 0; } catch(e){}
+  const p = v.play();
+  if (p && typeof p.catch === "function") p.catch(() => { v.style.display = "none"; celebrate(); });
+}
+(function(){
+  const v = $("celeVideo");
+  if (!v) return;
+  v.addEventListener("error", () => {
+    const wasShowing = v.style.display !== "none";
+    celeVideoBroken = true;
+    v.style.display = "none";
+    const msg = $("bSubmitMsg");
+    if (wasShowing && msg && msg.style.display !== "none") celebrate();
+  }, true);
+})();
+
 /* 购买成功庆祝动画：礼花桶彩带 + 烟花（品牌绿/白/金，约 3 秒，点不穿透） */
 function celebrate(){
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1163,7 +1202,7 @@ $("amConfirm").addEventListener("click", () => {
   const msg = $("bSubmitMsg");
   msg.style.display = "block";
   msg.scrollIntoView({ block: "center", behavior: "smooth" });
-  celebrate();
+  celebratePurchase();
 });
 
 /* 产出测算器 */
